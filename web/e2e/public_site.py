@@ -65,6 +65,38 @@ with sync_playwright() as p:
     exported=download_info.value
     exported.save_as(str(out/'study-plan.json'))
     assert json.loads((out/'study-plan.json').read_text(encoding='utf-8'))['tasks'][0]['done'] is True
+    # A slow catalog must not block local tasks or reset an unsaved goal.
+    catalog_routes = []
+    page.route('**/api/public-catalog', lambda route: catalog_routes.append(route))
+    with page.expect_request('**/api/public-catalog'):
+        page.goto(base+'/my-study/', wait_until='domcontentloaded')
+    expect(page.locator('#task-list input')).to_be_checked()
+    page.locator('#goal-hours').fill('7')
+    assert len(catalog_routes) == 1
+    catalog_routes.pop().continue_()
+    expect(page.locator('#favorite-list a')).to_have_attribute('href', '/resource/anki/')
+    expect(page.locator('#goal-hours')).to_have_value('7')
+    page.unroute('**/api/public-catalog')
+    # A failed catalog must still allow loading, editing and exporting local data.
+    page.route('**/api/public-catalog', lambda route: route.fulfill(status=503, body='{}'))
+    page.goto(base+'/my-study/', wait_until='domcontentloaded')
+    expect(page.locator('.catalog-error')).to_contain_text('本机学习计划')
+    expect(page.locator('#favorite-count')).to_have_text('1 个')
+    expect(page.locator('#favorite-list')).to_contain_text('anki')
+    page.locator('#task-list input').uncheck()
+    expect(page.locator('#task-count')).to_have_text('0 / 1 完成')
+    with page.expect_download() as local_export:
+        page.get_by_role('button', name='导出学习计划').click()
+    local_export.value.save_as(str(out/'study-plan-offline.json'))
+    assert json.loads((out/'study-plan-offline.json').read_text(encoding='utf-8'))['tasks'][0]['done'] is False
+    page.unroute('**/api/public-catalog')
+    # A statistics-only outage is unrelated to the catalog or the local plan.
+    page.route('**/api/stats', lambda route: route.abort())
+    with page.expect_event('requestfailed', predicate=lambda req: req.url.endswith('/api/stats')):
+        go('/my-study/')
+    expect(page.locator('#favorite-list a')).to_have_attribute('href', '/resource/anki/')
+    expect(page.locator('.catalog-error')).to_have_count(0)
+    page.unroute('**/api/stats')
     go('/admin/')
     expect(page.locator('#admin-status')).to_contain_text('管理员验证未通过')
     expect(page.locator('#admin-editor')).not_to_be_visible()
@@ -76,5 +108,5 @@ with sync_playwright() as p:
     page.screenshot(path=str(out/'mobile-b1.png'),full_page=True)
     assert not errors,errors
     browser.close()
-print(json.dumps({'passed':True,'flows':['首页学习闭环图','A1-C1 学习路线图','四技能入口','主动回忆与间隔复习说明','B1 七日计划和成果标准','组合筛选','刷新保持','空结果','分页','收藏','计划','打卡','目标保存','错误导入保留原数据','备份导出','管理员拒绝','9页手机/平板/桌面无横向溢出'],'pageErrors':errors},ensure_ascii=False))
+print(json.dumps({'passed':True,'flows':['首页学习闭环图','A1-C1 学习路线图','四技能入口','主动回忆与间隔复习说明','B1 七日计划和成果标准','组合筛选','刷新保持','空结果','分页','收藏','计划','打卡','目标保存','错误导入保留原数据','备份导出','目录延迟不重置目标','目录故障仍可读写和导出本地计划','统计故障不误报目录中断','管理员拒绝','9页手机/平板/桌面无横向溢出'],'pageErrors':errors},ensure_ascii=False))
 
