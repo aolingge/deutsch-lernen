@@ -72,19 +72,26 @@ Aufgaben:
 
 ### 练习 WS-1：名词化
 
-Formen Sie um.
+Formulieren Sie die Sätze mit den angegebenen Nomen um. Behalten Sie die Aussage und die Beteiligten bei; ergänzen Sie keine Bewertung oder Folge.
 
-1. Viele Studierende organisieren ihren Alltag selbst.
-2. Die Stadt begruent Schulhoefe und Daechern.
-3. Forschende untersuchen, wie Menschen Medien nutzen.
-4. Wenn Lernende regelmaessig wiederholen, behalten sie mehr.
+用指定名词改写，保留原来的参与者、条件和结论，不要额外评价。
 
-答案示例：
+1. Viele Studierende organisieren ihren Alltag selbst. (**Organisation**)
+2. Die Stadt begrünt Schulhöfe und Dächer. (**Begrünung**)
+3. Forschende untersuchen, wie häufig Studierende Medien nutzen. (**Häufigkeit**)
+4. Wenn Lernende den Stoff regelmäßig wiederholen, behalten sie ihn besser. (**Wiederholung**)
 
-1. Die selbststaendige Organisation des Alltags ist fuer viele Studierende wichtig.
-2. Die Begruenung von Schulhoefen und Daechern verbessert das Stadtklima.
-3. Die Untersuchung der Mediennutzung zeigt unterschiedliche Gewohnheiten.
-4. Regelmaessige Wiederholung verbessert das Behalten.
+<details>
+<summary>Mögliche Lösungen · 做完再展开对照</summary>
+
+1. Die Organisation ihres Alltags übernehmen viele Studierende selbst.
+2. Die Begrünung von Schulhöfen und Dächern übernimmt die Stadt.
+3. Forschende untersuchen die Häufigkeit der Mediennutzung bei Studierenden.
+4. Bei regelmäßiger Wiederholung des Stoffs behalten Lernende ihn besser.
+
+自查第 2 题：`begrünen` 的直接宾语用四格复数 `Schulhöfe und Dächer`，改成 `von` 后才用三格复数 `Schulhöfen und Dächern`。第 4 题的 `bei` 保留原句的条件关系。意思、角色和关系不变，其他自然的改写也可以。
+
+</details>
 
 ### 练习 WS-2：被动和替代表达
 
@@ -104,18 +111,37 @@ Formen Sie um.
 
 ### 练习 TP-1：图表型论证
 
+**Übungsdaten (fiktiv) · 原创模拟数据。** An einer fiktiven Hochschule wurden alle Lehrveranstaltungen in drei aufeinanderfolgenden Semestern gezählt. Als hybrid gelten hier Veranstaltungen mit festen Online- und Präsenzphasen.
+
+| Semester | Lehrveranstaltungen insgesamt | davon hybrid |
+| --- | ---: | ---: |
+| A | 400 | 80 |
+| B | 400 | 140 |
+| C | 500 | 150 |
+
 Aufgabe:
 
 ```text
-Schreiben Sie einen Text von etwa 250 Woertern zum Thema:
+Schreiben Sie einen Text von etwa 250 Wörtern zum Thema:
 Sollten Hochschulen mehr hybride Lehrveranstaltungen anbieten?
 
 Gehen Sie auf folgende Punkte ein:
-- Beschreiben Sie kurz die Entwicklung.
+- Beschreiben Sie die Entwicklung anhand der Tabelle. Unterscheiden Sie Anzahl und Anteil.
 - Nennen Sie Vorteile hybrider Lehre.
-- Nennen Sie moegliche Probleme.
-- Nehmen Sie begruendet Stellung.
+- Nennen Sie mögliche Probleme.
+- Nehmen Sie begründet Stellung.
 ```
+
+先自己算：每学期的占比 = 该学期混合课程数 ÷ 该学期课程总数 × 100%。比较占比差时用 `Prozentpunkte`，而不是把百分点差写成相对增长率。
+
+<details>
+<summary>Datencheck · 写完再核对，不是范文</summary>
+
+Der Anteil hybrider Lehrveranstaltungen stieg von 20 % im Semester A auf 35 % im Semester B und sank im Semester C auf 30 %. Obwohl die Anzahl von B auf C weiter stieg, ging der Anteil zurück: Das gesamte Lehrangebot wuchs prozentual stärker als die Zahl der hybriden Kurse. Über alle drei Semester betrachtet lag der Anteil am Ende zehn Prozentpunkte höher als zu Beginn.
+
+数据可以支持趋势描述，不能单独证明哪种教学形式效果更好；个人论证应和表内观察分开。
+
+</details>
 
 写作骨架：
 
