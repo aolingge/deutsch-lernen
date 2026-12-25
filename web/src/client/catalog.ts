@@ -7,7 +7,9 @@ function card(r:Resource, categories:Category[]) {
   const status={ok:'链接可访问',restricted:'自动检查受限',unchecked:'待核验',broken:'待替换'}[r.linkStatus];
   return `<article class="live-card"><div class="card-top"><span>${esc(categories.find(c=>c.id===r.primaryCategory)?.name)}</span><small>${status}</small></div><h3><a href="/resource/${esc(r.slug)}/">${esc(r.titleZh)}</a></h3><p class="original">${esc(r.titleOriginal)}</p><p>${esc(r.descriptionZh)}</p><div class="chips">${r.levels.map(v=>`<span>${v}</span>`).join('')}${r.skills.slice(0,2).map(v=>`<span>${esc(v)}</span>`).join('')}</div><div class="meta">${prices[r.price]} · ${conditions[r.access]}<br>${esc(r.sourceName)}</div><div class="card-actions"><a href="/resource/${esc(r.slug)}/">查看说明 ↗</a><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">打开原站</a></div></article>`;
 }
+const studyPage=location.pathname.replace(/\/$/,'')==='/my-study';
 async function start() {
+  const updateStudyCatalog=studyPage ? initStudy() : undefined;
   const response=await fetch('/api/public-catalog');
   if (!response.ok) throw Error('目录暂不可用');
   const {resources:items,categories}=await response.json() as {resources:Resource[];categories:Category[]};
@@ -48,7 +50,10 @@ async function start() {
       document.querySelector('#plan-resource')?.addEventListener('click',()=>{try{addTask(r);document.querySelector('#resource-note')!.textContent='已加入本周计划。';}catch{document.querySelector('#resource-note')!.textContent='浏览器存储不可用。';}});
     }
   }
-  if(path==='/my-study/')initStudy(items);
-  const stat=await fetch('/api/stats'); if(stat.ok){const s=await stat.json();const label=document.querySelector('#site-views');if(label&&s.available){label.previousElementSibling!.textContent=String(s.totalPageViews);label.textContent=`累计浏览 · 今日 ${s.todayPageViews} 次`;}}
+  updateStudyCatalog?.(items);
+  // Statistics are optional; their failure does not invalidate a loaded catalog.
+  try {
+    const stat=await fetch('/api/stats'); if(stat.ok){const s=await stat.json();const label=document.querySelector('#site-views');if(label&&s.available){label.previousElementSibling!.textContent=String(s.totalPageViews);label.textContent=`累计浏览 · 今日 ${s.todayPageViews} 次`;}}
+  } catch { /* Leave the static statistics label as-is. */ }
 }
-start().catch(()=>{const note=document.createElement('p');note.className='catalog-error';note.setAttribute('role','status');note.textContent='实时目录暂不可用，当前显示构建时的资源快照；请稍后刷新。';document.querySelector('main')?.prepend(note);});
+start().catch(()=>{const note=document.createElement('p');note.className='catalog-error';note.setAttribute('role','status');note.textContent=studyPage?'实时目录暂不可用。你仍可使用和导出本机学习计划。':'实时目录暂不可用，当前显示构建时的资源快照；请稍后刷新。';document.querySelector('main')?.prepend(note);});
