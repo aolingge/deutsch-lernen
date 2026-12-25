@@ -24,3 +24,9 @@
 - TP-1: a labelled fictitious table supplies the missing basis for the comparison. Learners can distinguish a rising course count from a falling share and check their figures after writing.
 - The previous log now lists the Chromium major version instead of a numeric sequence that the existing privacy scan flags. The scanner and all workflows are unchanged.
 - Checked source–answer alignment, GFM tables and answer reveals, and independently recalculated the three shares and percentage-point change. Reran web verification, browser flows and the repository publication check locally; no deployment or official exam grading.
+
+## 2026-12-25 — B1 relative pronouns: choose the case inside the clause
+
+- Corrected the rule in the original subordinate-clause notes: gender and number come from the antecedent; case depends on the pronoun's role inside the relative clause, including case governed by a preposition.
+- Kept the original examples and added a bilingual three-blank self-check. All three main clauses use the same accusative antecedent, while the relative pronouns are nominative, accusative and dative. Answers and reasons stay folded until the learner opens them.
+- Verified the exercise and its answer reveal in a local Markdown preview at phone and desktop widths. The full web check passed (128 resources, 12 categories, 9 tests, 145 built pages); the local browser suite passed all 24 flows on a temporary Worker and D1. The repository privacy and Markdown link checks passed. No deployment, external media or real learner data was involved.
