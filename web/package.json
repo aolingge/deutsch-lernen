@@ -16,17 +16,21 @@
     "verify": "npm run validate:catalog && npm run check && npm run test && npm run build"
   },
   "dependencies": {
-    "astro": "7.3.5",
+    "astro": "7.5.3",
     "jose": "^6.1.0",
     "typescript": "^5.9.3"
   },
   "overrides": {
-    "sharp": "0.35.5"
+    "sharp": "0.35.5",
+    "css-select": "7.0.0",
+    "css-what": "8.1.0",
+    "domutils": "4.1.2",
+    "fast-uri": "3.1.9"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
     "@types/node": "^22.15.0",
-    "wrangler": "4.144.0",
+    "wrangler": "4.177.0",
     "esbuild": "0.28.2"
   }
 }
