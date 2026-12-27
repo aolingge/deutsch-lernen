@@ -70,15 +70,46 @@ Ich moechte wissen, wann die Pruefung beginnt.
 
 ## 关系从句
 
-关系从句用来补充说明一个名词。关系代词要看先行词的性、数、格。
+Ein Relativsatz beschreibt ein Nomen genauer. Genus und Numerus des Relativpronomens richten sich nach dem Bezugswort.<br>
+关系从句进一步说明一个名词。关系代词的性和数跟先行词一致。
+
+Den Kasus bestimmt die Aufgabe des Relativpronomens im Relativsatz, nicht der Kasus des Bezugsworts. Steht eine Präposition davor, beachte, welchen Kasus sie hier verlangt (z. B. `mit` + Dativ).<br>
+格要看关系代词在从句里作什么成分，不是照抄先行词在主句里的格。如果关系代词前有介词，还要看这个介词在这里要求哪个格（如 `mit` 用第三格）。
 
 ```text
 Das ist der Kurs, der mir sehr hilft.
+这就是那门对我很有帮助的课。
+
 Ich suche eine Wohnung, die nicht zu teuer ist.
+我在找一套不太贵的公寓。
+
 Der Mann, dem ich geholfen habe, ist mein Nachbar.
+我帮助过的那位男士是我的邻居。
 ```
 
-阅读中先做两件事：找先行词，判断关系从句补充了什么信息。
+### Selbsttest: der, den oder dem? / 自测：选哪个关系代词？
+
+Das Bezugswort ist jedes Mal `den Mann`. Ergänze die Lücken. Schau dazu nur auf den Relativsatz.<br>
+三句主句里的先行词都是 `den Mann`。请根据各自的关系从句填空。
+
+1. Ich kenne den Mann, `___` bei uns wohnt.<br>
+   我认识那位和我们住在一起的男士。
+2. Ich kenne den Mann, `___` ihr oft besucht.<br>
+   我认识那位你们常去看望的男士。
+3. Ich kenne den Mann, `___` wir geholfen haben.<br>
+   我认识那位我们曾帮助过的男士。
+
+<details>
+<summary>Lösungen anzeigen / 查看答案</summary>
+
+1. **der** (Nominativ): Wer wohnt bei uns? Der Mann.<br>
+   第一格：他是从句的主语，是他和我们住在一起。
+2. **den** (Akkusativ): Wen besucht ihr? Den Mann.<br>
+   第四格：你们去看望他，`besuchen` 的宾语用第四格。
+3. **dem** (Dativ): Wem haben wir geholfen? Dem Mann.<br>
+   第三格：我们帮助了他，`helfen` 的宾语用第三格。
+
+</details>
 
 ## um ... zu ...
 
